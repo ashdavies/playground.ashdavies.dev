@@ -17,6 +17,9 @@ jobs:
     permissions:
       id-token: 'write'
 
+    env:
+      FIRESTORE_EMULATOR_HOST: 127.0.0.1:8080
+
     steps:
       - uses: actions/checkout@v7
 
@@ -35,12 +38,20 @@ jobs:
           echo "::add-mask::$token"
           echo "token=$token" >> "$GITHUB_OUTPUT"
 
+      - uses: google-github-actions/setup-gcloud@v3
+        with:
+          install_components: cloud-firestore-emulator
+
+      - run: gcloud emulators firestore start --host-port="$FIRESTORE_EMULATOR_HOST" > firestore.log 2>&1 &
+
       - run: ./gradlew integrationTest --console=plain
         env:
           APP_CHECK_TOKEN: ${{ steps.app_check.outputs.token }}
           DESKTOP_API_KEY: ${{ secrets.DESKTOP_API_KEY }}
           DESKTOP_APP_ID: ${{ secrets.DESKTOP_APP_ID }}
           PROJECT_NUMBER: ${{ secrets.PROJECT_NUMBER }}
+
+      - run: pkill -f cloud-firestore-emulator
 
       - uses: test-summary/action@v2
         with:

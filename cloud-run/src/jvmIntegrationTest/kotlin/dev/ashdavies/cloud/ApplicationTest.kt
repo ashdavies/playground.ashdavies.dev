@@ -19,6 +19,7 @@ import io.ktor.server.testing.testApplication
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.json.Json
+import org.junit.Before
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -29,6 +30,11 @@ private val DefaultHttpConfig: HttpClientConfig<out HttpClientEngineConfig>.() -
 }
 
 internal class ApplicationTest {
+
+    @Before
+    fun setUp() {
+        requireNotNull(System.getenv("FIRESTORE_EMULATOR_HOST"))
+    }
 
     @Test
     fun `should fetch upcoming events`() = testMainApplication { client ->
