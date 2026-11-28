@@ -9,7 +9,6 @@ import io.ktor.client.call.body
 import io.ktor.client.engine.HttpClientEngineConfig
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.get
-import io.ktor.client.request.post
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
@@ -49,16 +48,6 @@ internal class ApplicationTest {
         body.forEach {
             assertTrue(it.value.dateStart > today)
         }
-    }
-
-    @Test
-    fun `should aggregate github events`() = testMainApplication { client ->
-        val response = client.post("/events:aggregate") {
-            headers["X-Firebase-AppCheck"] = appCheckToken()
-            contentType(ContentType.Application.Json)
-        }
-
-        assertEquals(HttpStatusCode.OK, response.status)
     }
 }
 

@@ -2,7 +2,7 @@ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 
 private object CloudRunConfig {
     const val PACKAGE_NAME = "dev.ashdavies.cloud"
-    const val MAIN_CLASS = "${PACKAGE_NAME}.MainClassKt"
+    const val MAIN_CLASS = "${PACKAGE_NAME}.CloudRunServiceKt"
 }
 
 plugins {

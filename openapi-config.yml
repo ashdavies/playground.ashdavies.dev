@@ -45,16 +45,6 @@ paths:
               $ref: "#/definitions/Event"
       security:
         - ApiKeyAuth: []
-  /events:aggregate:
-    post:
-      tags: [ "events" ]
-      summary: "Aggregate events from data sources"
-      operationId: "aggregateEvents"
-      responses:
-        "200":
-          description: "OK"
-      security:
-        - ApiKeyAuth: []
   /hello:
     get:
       tags: [ "hello" ]

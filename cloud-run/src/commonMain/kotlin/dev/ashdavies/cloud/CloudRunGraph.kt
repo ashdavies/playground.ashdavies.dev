@@ -3,6 +3,7 @@ package dev.ashdavies.cloud
 import com.google.firebase.FirebaseApp
 import dev.ashdavies.asg.AsgService
 import dev.ashdavies.cloud.appcheck.appCheck
+import dev.ashdavies.cloud.events.AggregateEventsWriter
 import dev.ashdavies.cloud.google.GoogleApiException
 import dev.ashdavies.http.common.models.XVersionName
 import dev.ashdavies.http.defaultHttpClient
@@ -36,6 +37,7 @@ import kotlinx.serialization.json.Json
 @DependencyGraph(AppScope::class)
 internal interface CloudRunGraph {
 
+    val aggregateEventsJob: AggregateEventsWriter
     val embeddedServer: EmbeddedServer<*, *>
     val routes: Set<CloudRunRoute>
 
