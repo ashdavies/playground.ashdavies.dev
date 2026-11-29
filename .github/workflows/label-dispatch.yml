@@ -7,8 +7,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  terraform_apply:
-    if: contains(github.event.pull_request.labels.*.name, 'Terraform Apply')
+  label_dispatch_main:
     runs-on: ubuntu-latest
 
     permissions:
@@ -17,6 +16,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - run: |
-          GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh workflow run terraform-apply.yml \
-            --ref "${{ github.event.pull_request.head.ref }}"
+      - if: ${{ contains(github.event.pull_request.labels.*.name, 'Integration Test') }}
+        run: gh workflow run integration-test.yml --ref "$GH_REF"
+        env:
+          GH_REF: ${{ github.event.pull_request.head.ref }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - if: ${{ contains(github.event.pull_request.labels.*.name, 'Terraform Apply') }}
+        run: gh workflow run terraform-apply.yml --ref "$GH_REF"
+        env:
+          GH_REF: ${{ github.event.pull_request.head.ref }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
