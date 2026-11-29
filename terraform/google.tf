@@ -216,8 +216,9 @@ resource "google_cloud_run_v2_service" "main" {
 }
 
 resource "google_cloud_run_v2_job" "aggregate_events" {
-  name     = "aggregate-events"
-  location = var.project_region
+  name                = "aggregate-events"
+  location            = var.project_region
+  deletion_protection = false
 
   template {
     template {
