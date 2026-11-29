@@ -8,6 +8,7 @@ locals {
   ]
 
   enabled_apis = [
+    "cloudscheduler.googleapis.com",
     "servicecontrol.googleapis.com",
     "servicemanagement.googleapis.com",
   ]
@@ -209,6 +210,49 @@ resource "google_cloud_run_v2_service" "main" {
 
   lifecycle {
     prevent_destroy = true
+  }
+
+  depends_on = [google_project_iam_custom_role.actions_publisher]
+}
+
+resource "google_cloud_run_v2_job" "aggregate_events" {
+  name                = "aggregate-events"
+  location            = var.project_region
+  deletion_protection = false
+
+  template {
+    template {
+      max_retries     = 1
+      service_account = module.backend_service_account.email
+
+      containers {
+        image   = data.google_artifact_registry_docker_image.main.self_link
+        command = ["java", "-cp", "/app/libs/*", "dev.ashdavies.cloud.events.AggregateEventsJobKt"]
+
+        env {
+          name  = "GOOGLE_CLOUD_PROJECT"
+          value = var.project_id
+        }
+      }
+    }
+  }
+
+  depends_on = [google_project_iam_custom_role.actions_publisher]
+}
+
+resource "google_cloud_scheduler_job" "aggregate_events" {
+  name      = "aggregate-events"
+  region    = var.project_region
+  schedule  = "0 0 * * *"
+  time_zone = "Etc/UTC"
+
+  http_target {
+    http_method = "POST"
+    uri         = "https://run.googleapis.com/v2/${google_cloud_run_v2_job.aggregate_events.id}:run"
+
+    oauth_token {
+      service_account_email = module.backend_service_account.email
+    }
   }
 }
 

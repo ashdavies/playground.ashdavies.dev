@@ -4,6 +4,8 @@ on:
   pull_request:
     types: [labeled, synchronize]
 
+  workflow_dispatch:
+
 jobs:
   terraform_apply:
     if: contains(github.event.pull_request.labels.*.name, 'Terraform Apply')
