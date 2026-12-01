@@ -60,6 +60,7 @@ resource "google_project_iam_custom_role" "actions_publisher" {
     "run.jobs.create",
     "run.jobs.delete",
     "run.jobs.get",
+    "run.jobs.update",
     "run.operations.get",
     "run.services.get",
     "run.services.getIamPolicy",
