@@ -60,7 +60,6 @@ kotlin {
 
         jvmMain.dependencies {
             implementation(libs.kotlinx.coroutines.guava)
-
             runtimeOnly(libs.logback.classic)
         }
 
@@ -71,6 +70,7 @@ kotlin {
         }
 
         jvmIntegrationTest.dependencies {
+            implementation(projects.fixtures.events)
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.ktor.server.test.host)
         }

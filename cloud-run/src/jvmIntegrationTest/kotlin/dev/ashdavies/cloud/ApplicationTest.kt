@@ -1,7 +1,12 @@
 package dev.ashdavies.cloud
 
+import com.google.firebase.FirebaseApp
+import dev.ashdavies.cloud.events.EventAggregateSource
+import dev.ashdavies.cloud.events.FirebaseEventWriter
+import dev.ashdavies.cloud.google.FirestoreBulkWriter
 import dev.ashdavies.http.common.models.DomainEvent
 import dev.ashdavies.http.common.models.DomainWrapper
+import dev.ashdavies.playground.event.EventFixtures
 import dev.zacsweers.metro.createGraph
 import io.ktor.client.HttpClient
 import io.ktor.client.HttpClientConfig
@@ -15,12 +20,14 @@ import io.ktor.http.contentType
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.testing.ApplicationTestBuilder
 import io.ktor.server.testing.testApplication
+import kotlinx.coroutines.Dispatchers
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.json.Json
 import org.junit.Before
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.time.Clock
 
@@ -36,24 +43,42 @@ internal class ApplicationTest {
     }
 
     @Test
-    fun `should fetch upcoming events`() = testMainApplication { client ->
-        val response = client.get("/events/upcoming") {
-            headers["X-Firebase-AppCheck"] = appCheckToken()
+    fun `should aggregate and fetch upcoming events`() = testMainApplication { client ->
+        suspend fun HttpClient.getUpcomingEvents(appCheckToken: String) = get("/events/upcoming") {
+            headers["X-Firebase-AppCheck"] = appCheckToken
             contentType(ContentType.Application.Json)
         }
 
-        assertEquals(HttpStatusCode.OK, response.status)
+        val empty = client.getUpcomingEvents(appCheckToken())
 
-        val body = response.body<List<DomainWrapper<DomainEvent>>>()
+        assertEquals(HttpStatusCode.OK, empty.status)
+
+        assertTrue(
+            actual = empty
+                .body<List<DomainWrapper<DomainEvent>>>()
+                .isEmpty(),
+        )
+
+        FirebaseEventWriter(
+            provider = FirestoreBulkWriter.Provider(FirebaseApp.getInstance()),
+            context = Dispatchers.Unconfined,
+        ).write(
+            source = EventAggregateSource.AndroidStudyGroup,
+            value = EventFixtures.upcoming { it },
+        )
+
+        val aggregated = client.getUpcomingEvents(appCheckToken())
+
+        assertEquals(HttpStatusCode.OK, aggregated.status)
+
         val today = Clock.System.now()
             .toLocalDateTime(TimeZone.UTC)
             .date
 
-        assertTrue(body.isNotEmpty())
-
-        body.forEach {
-            assertTrue(it.value.dateStart > today)
-        }
+        aggregated
+            .body<List<DomainWrapper<DomainEvent>>>()
+            .onEach { assertTrue(it.value.dateStart > today) }
+            .also { assertFalse(it.isEmpty()) }
     }
 }
 
