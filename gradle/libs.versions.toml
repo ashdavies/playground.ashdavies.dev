@@ -78,7 +78,7 @@ google-firebase-perf = { module = "com.google.firebase:firebase-perf" }
 google-maps-android-compose = "com.google.maps.android:maps-compose:9.0.1"
 google-maps-android-utils = "com.google.maps.android:android-maps-utils:7.0.1"
 
-jib-core = "com.google.cloud.tools:jib-core:0.28.3"
+jib-core = "com.google.cloud.tools:jib-core:0.28.4"
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "jetbrains-kotlin" }
 
 kotlinx-collections-immutable = "org.jetbrains.kotlinx:kotlinx-collections-immutable:0.5.2"
