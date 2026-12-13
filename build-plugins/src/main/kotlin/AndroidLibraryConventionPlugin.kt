@@ -1,9 +1,7 @@
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
-import com.android.build.api.withAndroid
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 internal class AndroidLibraryConventionPlugin : Plugin<Project> {
@@ -14,10 +12,15 @@ internal class AndroidLibraryConventionPlugin : Plugin<Project> {
         extensions.configure<KotlinMultiplatformExtension> {
             configure<KotlinMultiplatformAndroidLibraryTarget> {
                 val androidProjectConvention = androidProjectConventionProvider.get()
-
-                compileSdk = androidProjectConvention
+                val compileSdkVersion = androidProjectConvention
                     .compileSdkVersion
                     .toInt()
+
+                compileSdk {
+                    version = release(compileSdkVersion) {
+                        minorApiLevel = 2
+                    }
+                }
 
                 minSdk = androidProjectConvention
                     .minSdkVersion
