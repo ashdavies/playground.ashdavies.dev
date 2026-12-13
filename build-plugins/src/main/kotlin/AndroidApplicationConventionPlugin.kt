@@ -12,11 +12,16 @@ internal class AndroidApplicationConventionPlugin : Plugin<Project> {
         pluginManager.withPlugin(libs.plugins.android.application) {
             extensions.configure<ApplicationExtension> {
                 val androidProjectConvention = androidProjectConventionProvider.get()
-                
+                val compileSdkVersion = androidProjectConvention
+                    .compileSdkVersion
+                    .toInt()
+
                 defaultConfig {
-                    compileSdk = androidProjectConvention
-                        .compileSdkVersion
-                        .toInt()
+                    compileSdk {
+                        version = release(compileSdkVersion) {
+                            minorApiLevel = 2
+                        }
+                    }
 
                     minSdk = androidProjectConvention
                         .minSdkVersion
