@@ -18,6 +18,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(projects.features.eventCommon)
+            api(libs.circuit.runtime)
             api(libs.compose.ui)
 
             implementation(projects.composeMaterial)
