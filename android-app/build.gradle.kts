@@ -87,6 +87,7 @@ dependencies {
     testImplementation(projects.core.http.extended)
 
     testImplementation(libs.compose.materialIconsExtended)
+    testImplementation(libs.kotlinx.collections.immutable)
 }
 
 tasks.withType<Test>().configureEach {
