@@ -20,10 +20,10 @@ getAllAscending:
     ORDER BY dateStart ASC, uuid ASC
     LIMIT :limit OFFSET :offset;
 
-getAllWithNameDescending:
+getAllWithNameAndLocationDescending:
     WITH target AS (SELECT name, location FROM event WHERE uuid = :uuid LIMIT 1)
     SELECT event.* FROM event, target
-    WHERE event.name IS target.name AND event.location IS target.location
+    WHERE event.uuid != :uuid AND event.name = target.name AND event.location = target.location
     ORDER BY dateStart DESC, uuid DESC;
 
 getByUuid:

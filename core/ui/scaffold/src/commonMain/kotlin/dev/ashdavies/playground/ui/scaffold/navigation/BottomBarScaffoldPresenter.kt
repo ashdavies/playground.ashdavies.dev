@@ -11,7 +11,6 @@ import com.slack.circuit.foundation.onNavEvent
 import com.slack.circuit.runtime.Navigator
 import com.slack.circuit.runtime.presenter.Presenter
 import com.slack.circuit.runtime.screen.Screen
-import dev.ashdavies.playground.ui.scaffold.adaptive.ListDetailScaffoldScreen
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
@@ -26,7 +25,7 @@ internal class BottomBarScaffoldPresenter @AssistedInject constructor(
 
     @Composable
     override fun present(): BottomBarScaffoldScreen.State {
-        var selectedScreen by retain { mutableStateOf<Screen>(ListDetailScaffoldScreen(scaffoldConfig.initialScreen)) }
+        var selectedScreen by retain { mutableStateOf(scaffoldConfig.initialScreen) }
 
         val bottomBarItemsState = produceState<List<Pair<Screen, BottomBarScaffoldMetadata>>?>(null) {
             value = itemsProvider()

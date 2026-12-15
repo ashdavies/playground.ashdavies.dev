@@ -24,8 +24,5 @@ internal interface JvmConferenceGraph : ConferenceGraph {
     fun FirebaseRestRemoteConfig.remoteConfig(): RemoteConfig
 
     @DependencyGraph.Factory
-    fun interface Factory {
-
-        fun create(@Provides context: PlatformContext): JvmConferenceGraph
-    }
+    fun interface Factory : ConferenceGraph.Factory<JvmConferenceGraph>
 }

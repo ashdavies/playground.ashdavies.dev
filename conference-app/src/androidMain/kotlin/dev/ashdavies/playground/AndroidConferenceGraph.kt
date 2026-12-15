@@ -1,6 +1,5 @@
 package dev.ashdavies.playground
 
-import android.app.Activity
 import android.content.Context
 import android.os.Build
 import androidx.core.content.pm.PackageInfoCompat
@@ -11,7 +10,6 @@ import dev.ashdavies.content.PlatformContext
 import dev.ashdavies.http.common.models.XAndroidCert
 import dev.ashdavies.http.common.models.XAndroidPackage
 import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.Binds
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Named
 import dev.zacsweers.metro.Provides
@@ -22,14 +20,11 @@ import java.util.Locale
 @DependencyGraph(AppScope::class)
 internal interface AndroidConferenceGraph : ConferenceGraph {
 
-    @Binds
-    fun Activity.platformContext(): PlatformContext
-
     @Provides
     @Named("httpClientHeaders")
-    fun httpClientHeaders(activity: Activity): Set<Pair<String, String>> = setOf(
-        HttpHeaders.XAndroidCert to activity.getFirstSignatureOrThrow(),
-        HttpHeaders.XAndroidPackage to activity.packageName,
+    fun httpClientHeaders(context: PlatformContext): Set<Pair<String, String>> = setOf(
+        HttpHeaders.XAndroidCert to context.getFirstSignatureOrThrow(),
+        HttpHeaders.XAndroidPackage to context.packageName,
         HttpHeaders.UserAgent to Build.PRODUCT,
     )
 
@@ -39,10 +34,7 @@ internal interface AndroidConferenceGraph : ConferenceGraph {
     )
 
     @DependencyGraph.Factory
-    fun interface Factory {
-
-        fun create(@Provides activity: Activity): AndroidConferenceGraph
-    }
+    fun interface Factory : ConferenceGraph.Factory<AndroidConferenceGraph>
 }
 
 private fun Context.getFirstSignatureOrThrow(): String {

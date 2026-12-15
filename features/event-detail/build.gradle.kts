@@ -31,6 +31,8 @@ kotlin {
             implementation(libs.coil.compose)
             implementation(libs.compose.materialIconsExtended)
             implementation(libs.compose.shimmer)
+            implementation(libs.kotlinx.collections.immutable)
+            implementation(libs.sqldelight.coroutines.extensions)
         }
     }
 }

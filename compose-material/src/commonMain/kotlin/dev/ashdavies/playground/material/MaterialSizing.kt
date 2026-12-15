@@ -8,6 +8,7 @@ private val DefaultSizing = Sizing(
     small = 18.dp,
     medium = 32.dp,
     large = 72.dp,
+    xLarge = 96.dp,
 )
 
 @Suppress("UnusedReceiverParameter")
@@ -23,4 +24,5 @@ public data class Sizing(
     val small: Dp,
     val medium: Dp,
     val large: Dp,
+    val xLarge: Dp,
 )

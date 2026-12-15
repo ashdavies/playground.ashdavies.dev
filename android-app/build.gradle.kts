@@ -81,7 +81,6 @@ dependencies {
     testImplementation(projects.composeMaterial)
     testImplementation(projects.core.ui.resources)
     testImplementation(projects.features.eventDetail)
-    testImplementation(projects.features.eventHistory)
     testImplementation(projects.features.eventList)
     testImplementation(projects.features.gallerySync)
     testImplementation(projects.fixtures.events)
