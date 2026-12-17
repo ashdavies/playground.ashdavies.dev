@@ -1,10 +1,12 @@
 import com.android.build.api.withAndroid
+import io.gitlab.arturbosch.detekt.Detekt
 import io.gitlab.arturbosch.detekt.extensions.DetektExtension
 import org.gradle.api.NamedDomainObjectContainer
 import org.gradle.api.NamedDomainObjectProvider
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.withType
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
@@ -55,6 +57,10 @@ public class KotlinConventionPlugin : Plugin<Project> {
 
                 val detektPlugin = libs.plugins.detekt.get()
                 toolVersion = "${detektPlugin.version}"
+            }
+
+            tasks.withType<Detekt>().configureEach {
+                jvmTarget = "22"
             }
 
             extensions.configure<KtlintExtension> {
