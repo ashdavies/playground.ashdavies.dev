@@ -24,7 +24,7 @@ webPack = "9.1.0"
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
 androidx-annotation = "androidx.annotation:annotation:1.11.0"
-androidx-core = "androidx.core:core:1.19.1"
+androidx-core = "androidx.core:core:1.20.0"
 androidx-core-splashscreen = "androidx.core:core-splashscreen:1.2.0"
 androidx-credentials = { module = "androidx.credentials:credentials", version.ref = "androidx-credentials" }
 androidx-credentials-auth = { module = "androidx.credentials:credentials-play-services-auth", version.ref = "androidx-credentials" }
@@ -59,7 +59,7 @@ compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-pl
 compose-uiTooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.ref = "compose-plugin" }
 compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose-plugin" }
 
-detekt-compose = "io.nlopez.compose.rules:detekt:0.6.10"
+detekt-compose = "io.nlopez.compose.rules:detekt:0.7.0"
 
 google-accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "google-accompanist" }
 google-android-identity = "com.google.android.libraries.identity.googleid:googleid:1.2.1"
@@ -75,7 +75,7 @@ google-firebase-config = { module = "com.google.firebase:firebase-config" }
 google-firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
 google-firebase-perf = { module = "com.google.firebase:firebase-perf" }
 google-maps-android-compose = "com.google.maps.android:maps-compose:9.0.1"
-google-maps-android-utils = "com.google.maps.android:android-maps-utils:7.0.1"
+google-maps-android-utils = "com.google.maps.android:android-maps-utils:8.0.0"
 
 jib-core = "com.google.cloud.tools:jib-core:0.28.4"
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "jetbrains-kotlin" }
@@ -113,7 +113,7 @@ ktor-server-host-common = { module = "io.ktor:ktor-server-host-common", version.
 ktor-server-netty = { module = "io.ktor:ktor-server-netty", version.ref = "ktor" }
 ktor-server-test-host = { module = "io.ktor:ktor-server-test-host", version.ref = "ktor" }
 
-logback-classic = "ch.qos.logback:logback-classic:1.6.8"
+logback-classic = "ch.qos.logback:logback-classic:1.6.9"
 metro-runtime = { module = "dev.zacsweers.metro:runtime", version.ref = "metro" }
 metro-runtime-coroutines = { module = "dev.zacsweers.metro:runtime-coroutines", version.ref = "metro" }
 pinterest-ktlint-bom = "com.pinterest.ktlint:ktlint-bom:1.8.0"

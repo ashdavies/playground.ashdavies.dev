@@ -1,21 +1,6 @@
 [
   {
     "attrs": {
-      "cfpStart": "2026-05-14",
-      "cfpSite": "https://sessionize.com/droidcon-london-2026",
-      "cfpEnd": "2026-09-06"
-    },
-    "value": {
-      "uuid": "01a25d3f-ec00-71f3-893e-48aebd09be07",
-      "name": "Droidcon",
-      "website": "https://london.droidcon.com/",
-      "location": "London, UK",
-      "dateStart": "2026-12-10",
-      "dateEnd": "2026-12-11"
-    }
-  },
-  {
-    "attrs": {
       "cfpStart": "2026-09-01",
       "cfpSite": "https://sessionize.com/dawn-conferences-2027/",
       "cfpEnd": "2026-12-18"
