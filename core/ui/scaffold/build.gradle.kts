@@ -32,8 +32,6 @@ kotlin {
             implementation(projects.previews.tooling)
 
             implementation(libs.circuit.serialization)
-
-            implementation(libs.compose.adaptive.navigation)
             implementation(libs.compose.navigation.event)
         }
     }

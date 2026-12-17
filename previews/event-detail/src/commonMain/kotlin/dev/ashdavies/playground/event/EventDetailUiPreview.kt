@@ -7,7 +7,11 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import dev.ashdavies.playground.event.detail.EventDetailState
 import dev.ashdavies.playground.event.detail.EventDetailUi
+import dev.ashdavies.playground.event.detail.toEventDetailItem
+import dev.ashdavies.playground.event.detail.toEventHistoryItem
 import dev.ashdavies.playground.tooling.MaterialThemeWrapper
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.minus
 
 @Preview
 @Composable
@@ -17,8 +21,8 @@ private fun EventListUiSuccessSequencePreview(
 ) {
     EventDetailUi(
         state = EventDetailState(
-            itemState = EventDetailState.ItemState.Done(event),
-            onBackPressed = { },
+            itemState = eventDetailItemDoneState(event),
+            eventSink = { },
         ),
     )
 }
@@ -31,8 +35,8 @@ private fun EventListUiSuccessLightDarkPreview(
 ) {
     EventDetailUi(
         state = EventDetailState(
-            itemState = EventDetailState.ItemState.Done(event),
-            onBackPressed = { },
+            itemState = eventDetailItemDoneState(event),
+            eventSink = { },
         ),
     )
 }
@@ -44,7 +48,16 @@ private fun EventListUiLoadingPreview() {
     EventDetailUi(
         state = EventDetailState(
             itemState = EventDetailState.ItemState.Loading,
-            onBackPressed = { },
+            eventSink = { },
         ),
     )
 }
+
+private fun eventDetailItemDoneState(event: Event, history: Int = 4) = EventDetailState.ItemState.Done(
+    item = event.toEventDetailItem(),
+    history = List(history) {
+        event
+            .copy(dateStart = event.dateStart.minus(it, DateTimeUnit.YEAR))
+            .toEventHistoryItem()
+    },
+)

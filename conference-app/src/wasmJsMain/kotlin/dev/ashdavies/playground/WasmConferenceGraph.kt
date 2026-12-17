@@ -25,8 +25,5 @@ internal interface WasmConferenceGraph : ConferenceGraph {
     fun FirebaseRestRemoteConfig.remoteConfig(): RemoteConfig
 
     @DependencyGraph.Factory
-    fun interface Factory {
-
-        fun create(@Provides context: PlatformContext): WasmConferenceGraph
-    }
+    fun interface Factory : ConferenceGraph.Factory<WasmConferenceGraph>
 }

@@ -75,6 +75,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(projects.analytics)
+            implementation(projects.composeMaterial)
             implementation(projects.core.http.auth)
             implementation(projects.core.http.client)
             implementation(projects.core.http.extended)
@@ -85,7 +86,6 @@ kotlin {
             implementation(projects.core.ui.snackbar)
             implementation(projects.features.eventCommon)
             implementation(projects.features.eventDetail)
-            implementation(projects.features.eventHistory)
             implementation(projects.features.eventList)
             implementation(projects.features.gallerySync)
             implementation(projects.features.pagerFactory)
@@ -98,6 +98,8 @@ kotlin {
             implementation(libs.circuit.foundation)
             implementation(libs.circuit.overlay)
             implementation(libs.circuit.serialization)
+
+            implementation(libs.circuitx.adaptive)
 
             implementation(libs.compose.material3)
             implementation(libs.compose.materialIconsExtended)
@@ -123,10 +125,6 @@ kotlin {
             implementation(libs.google.firebase.appcheck.playintegrity)
         }
 
-        androidJvmMain.dependencies {
-            implementation(projects.composeMaterial)
-        }
-
         jvmMain.dependencies {
             implementation(projects.keyNavigation)
 
@@ -148,10 +146,6 @@ kotlin {
 
         jvmIntegrationTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
-        }
-
-        wasmJsMain.dependencies {
-            implementation(projects.composeMaterial)
         }
     }
 

@@ -14,6 +14,7 @@ internal class ComposeConventionPlugin : Plugin<Project> {
             configure<KotlinMultiplatformExtension> {
                 sourceSets.commonMain.dependencies {
                     implementation(libs.compose.runtime)
+                    implementation(libs.compose.ui)
                 }
 
                 targets.withType<KotlinJsIrTarget>().configureEach {

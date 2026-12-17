@@ -13,7 +13,6 @@ import dev.ashdavies.playground.ui.resources.Res
 import dev.ashdavies.playground.ui.resources.gallery
 import dev.ashdavies.playground.ui.resources.routes
 import dev.ashdavies.playground.ui.resources.upcoming_events
-import dev.ashdavies.playground.ui.scaffold.adaptive.ListDetailScaffoldScreen
 import dev.ashdavies.playground.ui.scaffold.navigation.BottomBarScaffoldConfig
 import dev.ashdavies.playground.ui.scaffold.navigation.BottomBarScaffoldMetadata
 import dev.zacsweers.metro.AppScope
@@ -40,7 +39,7 @@ internal interface BottomBarScaffoldModule {
         } else {
             buildList {
                 add(
-                    element = ListDetailScaffoldScreen(EventScreen.List()) to BottomBarScaffoldMetadata(
+                    element = EventScreen.List() to BottomBarScaffoldMetadata(
                         label = Res.string.upcoming_events,
                         icon = Icons.Outlined.EventUpcoming,
                     ),

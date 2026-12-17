@@ -4,18 +4,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import app.cash.sqldelight.async.coroutines.awaitAsOne
+import app.cash.sqldelight.coroutines.mapToList
 import com.slack.circuit.codegen.annotations.CircuitInject
 import com.slack.circuit.runtime.Navigator
 import com.slack.circuit.runtime.presenter.Presenter
 import dev.ashdavies.playground.event.EventScreen
 import dev.ashdavies.playground.event.common.PlaygroundDatabase
 import dev.ashdavies.playground.metro.map
+import dev.ashdavies.playground.metro.mapAsFlow
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
 import dev.zacsweers.metro.AssistedInject
 import dev.zacsweers.metro.ExperimentalMetroCoroutinesApi
 import dev.zacsweers.metro.SuspendLazy
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 
 @AssistedInject
 @ExperimentalMetroCoroutinesApi
@@ -31,18 +36,32 @@ internal class EventDetailPresenter(
             initialValue = EventDetailState.ItemState.Loading,
             key1 = screen.uuid,
         ) {
-            val item = database
-                .map { it.eventQueries.getByUuid(screen.uuid) }
-                .await()
-                .awaitAsOne()
-
-            value = EventDetailState.ItemState.Done(item)
+            value = EventDetailState.ItemState.Done(
+                item = database
+                    .map { it.eventQueries.getByUuid(screen.uuid) }
+                    .await()
+                    .awaitAsOne()
+                    .toEventDetailItem(),
+                history = database
+                    .mapAsFlow { it.eventQueries.getAllWithNameAndLocationDescending(screen.uuid) }
+                    .mapToList(Dispatchers.Default)
+                    .map { list -> list.map { it.toEventHistoryItem() } }
+                    .first(),
+            )
         }
+
+        val history = (itemState as? EventDetailState.ItemState.Done)?.history.orEmpty()
 
         return EventDetailState(
             itemState = itemState,
-            onBackPressed = {
-                navigator.pop()
+            eventSink = { event ->
+                when (event) {
+                    is EventDetailState.Event.HistoryItemClick -> navigator.goTo(
+                        screen = EventScreen.Detail(history[event.index].uuid),
+                    )
+
+                    is EventDetailState.Event.BackPressed -> navigator.pop()
+                }
             },
         )
     }

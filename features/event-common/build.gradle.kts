@@ -13,6 +13,8 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(projects.core.http.common)
+
+            api(libs.circuitx.adaptive)
             api(libs.circuit.serialization)
 
             implementation(libs.metro.runtime)

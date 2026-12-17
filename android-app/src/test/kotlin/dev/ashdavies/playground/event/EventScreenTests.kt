@@ -13,12 +13,11 @@ import dev.ashdavies.http.common.models.toDatabaseEvent
 import dev.ashdavies.playground.event.EventListState.Failure
 import dev.ashdavies.playground.event.detail.EventDetailState
 import dev.ashdavies.playground.event.detail.EventDetailUi
-import dev.ashdavies.playground.event.history.EventHistoryState
-import dev.ashdavies.playground.event.history.EventHistoryUi
+import dev.ashdavies.playground.event.detail.toEventDetailItem
+import dev.ashdavies.playground.event.detail.toEventHistoryItem
 import dev.ashdavies.playground.tooling.MaterialPreviewTheme
 import dev.ashdavies.playground.ui.resources.Res
 import dev.ashdavies.playground.ui.resources.operation_not_implemented
-import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringResource
@@ -71,31 +70,22 @@ internal class EventScreenTests(deviceConfig: DeviceConfig) {
     }
 
     @Test
-    fun eventHistory() {
-        paparazzi.snapshot {
-            MaterialPreviewTheme {
-                EventHistoryUi(
-                    state = EventHistoryState(
-                        itemList = EventFixtures
-                            .upcoming { it.toDatabaseEvent().toEventHistoryStateItem() }
-                            .toImmutableList(),
-                        eventSink = { },
-                    ),
-                )
-            }
-        }
-    }
-
-    @Test
     fun eventDetail() {
         paparazzi.snapshot {
             MaterialPreviewTheme {
                 EventDetailUi(
                     state = EventDetailState(
                         itemState = EventDetailState.ItemState.Done(
-                            item = EventFixtures.upcoming { it }.first().toDatabaseEvent(),
+                            item = EventFixtures.upcoming { it }.first()
+                                .toDatabaseEvent()
+                                .toEventDetailItem(),
+                            history = EventFixtures.upcoming { wrapper ->
+                                wrapper
+                                    .toDatabaseEvent()
+                                    .toEventHistoryItem()
+                            },
                         ),
-                        onBackPressed = { },
+                        eventSink = { },
                     ),
                 )
             }
@@ -114,13 +104,6 @@ internal class EventScreenTests(deviceConfig: DeviceConfig) {
         )
     }
 }
-
-private fun Event.toEventHistoryStateItem() = EventHistoryState.Item(
-    thumbnailImageSeed = thumbnailImageSeed,
-    uuid = uuid,
-    name = name,
-    year = "${dateStart.year}",
-)
 
 @Composable
 private fun <T : Any> List<T>.toLazyPagingItems(): LazyPagingItems<T> {
