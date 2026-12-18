@@ -22,7 +22,7 @@ style:
     excludes: ['**/test/**', '**/*Test/**']
     ignoreLocalVariableDeclaration: true
     ignorePropertyDeclaration: true
-  UnusedPrivateMember:
+  UnusedPrivateFunction:
     ignoreAnnotated: ['Preview', 'PreviewLightDark']
   UnusedPrivateProperty:
     excludes:
