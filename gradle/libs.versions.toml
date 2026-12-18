@@ -136,7 +136,7 @@ build-config = "com.github.gmazzo.buildconfig:6.1.2"
 cash-paparazzi = "app.cash.paparazzi:2.0.0-alpha05"
 cash-sqldelight = { id = "app.cash.sqldelight", version.ref = "cash-sqldelight" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "jetbrains-kotlin" }
-detekt = "io.gitlab.arturbosch.detekt:1.23.8"
+detekt = "dev.detekt:2.0.0-alpha.8"
 firebase-crashlytics = "com.google.firebase.crashlytics:3.0.8"
 firebase-perf = "com.google.firebase.firebase-perf:2.0.2"
 google-services = { id = "com.google.gms.google-services", version.ref = "google-services" }

@@ -283,10 +283,10 @@ private fun StatusBadge(
 @Composable
 private fun StatusBadge(
     text: String,
+    modifier: Modifier = Modifier,
     surfaceColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     contentColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
     imageVector: ImageVector? = null,
-    modifier: Modifier = Modifier,
 ) {
     Surface(
         modifier = modifier,
