@@ -70,11 +70,15 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.startup.runtime)
+    implementation(libs.androidx.work.runtime)
+
     implementation(libs.google.android.material)
 
     implementation(dependencies.platform(libs.google.firebase.bom))
     implementation(libs.google.firebase.appcheck.playintegrity)
     implementation(libs.google.firebase.perf)
+
+    implementation(libs.metro.runtime)
 
     debugImplementation(libs.google.firebase.appcheck.debug)
 

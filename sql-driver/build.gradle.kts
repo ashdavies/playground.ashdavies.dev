@@ -27,10 +27,10 @@ kotlin {
         wasmJsMain.dependencies {
             implementation(libs.sqldelight.web.driver)
 
-            implementation(npm("@cashapp/sqldelight-sqljs-worker", libs.versions.cash.sqldelight.get()))
-            implementation(npm("sql.js", libs.versions.sqlJs.get()))
+            npm("@cashapp/sqldelight-sqljs-worker", libs.versions.cash.sqldelight.get())
+            npm("sql.js", libs.versions.sqlJs.get())
 
-            implementation(devNpm("copy-webpack-plugin", libs.versions.webPack.get()))
+            devNpm("copy-webpack-plugin", libs.versions.webPack.get())
         }
     }
 }

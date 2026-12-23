@@ -35,6 +35,10 @@
                 android:name="dev.ashdavies.playground.AppCheckInitializer"
                 android:value="androidx.startup" />
 
+            <meta-data
+                android:name="dev.ashdavies.playground.EventSyncInitializer"
+                android:value="androidx.startup" />
+
         </provider>
 
     </application>

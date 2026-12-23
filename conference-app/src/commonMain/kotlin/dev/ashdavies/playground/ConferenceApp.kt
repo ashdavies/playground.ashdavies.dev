@@ -50,9 +50,3 @@ internal fun ConferenceApp(
         }
     }
 }
-
-@Composable
-internal fun <T : ConferenceGraph> rememberConferenceGraph(
-    factory: ConferenceGraph.Factory<T>,
-    context: PlatformContext,
-): T = remember(context) { factory.create(context) }

@@ -12,11 +12,13 @@ CREATE TABLE event(
     dateEnd TEXT AS LocalDate NOT NULL
 );
 
-countAll:
-    SELECT COUNT(*) FROM event;
+countUpcoming:
+    SELECT COUNT(*) FROM event
+    WHERE dateStart >= :today;
 
-getAllAscending:
+getUpcomingAscending:
     SELECT * FROM event
+    WHERE dateStart >= :today
     ORDER BY dateStart ASC, uuid ASC
     LIMIT :limit OFFSET :offset;
 
