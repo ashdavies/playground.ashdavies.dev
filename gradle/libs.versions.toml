@@ -74,8 +74,8 @@ google-firebase-common = { module = "com.google.firebase:firebase-common" }
 google-firebase-config = { module = "com.google.firebase:firebase-config" }
 google-firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
 google-firebase-perf = { module = "com.google.firebase:firebase-perf" }
-google-maps-android-compose = "com.google.maps.android:maps-compose:9.0.1"
-google-maps-android-utils = "com.google.maps.android:android-maps-utils:8.0.0"
+google-maps-android-compose = "com.google.maps.android:maps-compose:10.1.0"
+google-maps-android-utils = "com.google.maps.android:android-maps-utils:8.1.0"
 
 jib-core = "com.google.cloud.tools:jib-core:0.28.4"
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "jetbrains-kotlin" }
@@ -86,7 +86,7 @@ kotlinx-coroutines-guava = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-
 kotlinx-coroutines-play-services = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
-kotlinx-datetime = "org.jetbrains.kotlinx:kotlinx-datetime:0.8.0-0.6.x-compat"
+kotlinx-datetime = "org.jetbrains.kotlinx:kotlinx-datetime:0.9.1-0.6.x-compat"
 kotlinx-io-core = "org.jetbrains.kotlinx:kotlinx-io-core:0.9.3"
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
