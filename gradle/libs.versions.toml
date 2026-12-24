@@ -75,8 +75,8 @@ google-firebase-common = { module = "com.google.firebase:firebase-common" }
 google-firebase-config = { module = "com.google.firebase:firebase-config" }
 google-firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
 google-firebase-perf = { module = "com.google.firebase:firebase-perf" }
-google-maps-android-compose = "com.google.maps.android:maps-compose:9.0.1"
-google-maps-android-utils = "com.google.maps.android:android-maps-utils:8.0.0"
+google-maps-android-compose = "com.google.maps.android:maps-compose:10.1.0"
+google-maps-android-utils = "com.google.maps.android:android-maps-utils:8.1.0"
 
 jib-core = "com.google.cloud.tools:jib-core:0.28.4"
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "jetbrains-kotlin" }
@@ -87,7 +87,7 @@ kotlinx-coroutines-guava = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-
 kotlinx-coroutines-play-services = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
-kotlinx-datetime = "org.jetbrains.kotlinx:kotlinx-datetime:0.8.0-0.6.x-compat"
+kotlinx-datetime = "org.jetbrains.kotlinx:kotlinx-datetime:0.9.1-0.6.x-compat"
 kotlinx-io-core = "org.jetbrains.kotlinx:kotlinx-io-core:0.9.3"
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
@@ -134,7 +134,7 @@ squareup-okio = "com.squareup.okio:okio:3.18.2"
 android-application = { id = "com.android.application", version.ref = "google-android" }
 android-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "google-android" }
 build-config = "com.github.gmazzo.buildconfig:6.1.2"
-cash-paparazzi = "app.cash.paparazzi:2.0.0-alpha05"
+cash-paparazzi = "app.cash.paparazzi:2.0.0-alpha06"
 cash-sqldelight = { id = "app.cash.sqldelight", version.ref = "cash-sqldelight" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "jetbrains-kotlin" }
 detekt = "dev.detekt:2.0.0-alpha.8"
@@ -145,5 +145,5 @@ jetbrains-compose = { id = "org.jetbrains.compose", version.ref = "compose-plugi
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "jetbrains-kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "jetbrains-kotlin" }
 kotlinx-kover = "org.jetbrains.kotlinx.kover:0.9.11"
-ktlint = "org.jlleitschuh.gradle.ktlint:14.2.0"
+ktlint = "org.jlleitschuh.gradle.ktlint:15.0.1"
 metro = { id = "dev.zacsweers.metro", version.ref = "metro" }
