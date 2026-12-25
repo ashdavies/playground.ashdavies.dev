@@ -10,6 +10,8 @@ internal interface ConferenceGraph {
 
     val circuit: Circuit
 
+    val eventsSync: EventsSync
+
     fun interface Factory<T : ConferenceGraph> {
 
         fun create(@Provides context: PlatformContext): T

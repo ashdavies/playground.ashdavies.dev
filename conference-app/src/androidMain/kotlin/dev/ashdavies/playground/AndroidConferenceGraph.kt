@@ -18,7 +18,7 @@ import java.security.MessageDigest
 import java.util.Locale
 
 @DependencyGraph(AppScope::class)
-internal interface AndroidConferenceGraph : ConferenceGraph, EventSyncProvider {
+internal interface AndroidConferenceGraph : ConferenceGraph {
 
     @Provides
     @Named("httpClientHeaders")

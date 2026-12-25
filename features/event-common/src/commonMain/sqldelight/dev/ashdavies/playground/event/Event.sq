@@ -12,6 +12,9 @@ CREATE TABLE event(
     dateEnd TEXT AS LocalDate NOT NULL
 );
 
+countAll:
+    SELECT COUNT(*) FROM event;
+
 countUpcoming:
     SELECT COUNT(*) FROM event
     WHERE dateStart >= :today;
