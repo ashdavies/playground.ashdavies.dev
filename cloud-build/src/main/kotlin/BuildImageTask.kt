@@ -13,7 +13,7 @@ import org.gradle.api.tasks.InputFiles
 import org.gradle.api.tasks.TaskAction
 import java.io.File
 
-private const val BASE_IMAGE_REFERENCE = "eclipse-temurin:21-jre"
+private const val BASE_IMAGE_REFERENCE = "eclipse-temurin:26-jre"
 
 public abstract class BuildImageTask : DefaultTask() {
 
