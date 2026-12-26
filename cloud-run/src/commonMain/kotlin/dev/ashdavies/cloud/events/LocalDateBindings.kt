@@ -5,6 +5,7 @@ import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.Qualifier
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
 import kotlin.time.Clock
@@ -15,7 +16,7 @@ internal object LocalDateBindings {
 
     @Today
     @Provides
-    fun today() = Clock.System.todayIn(TimeZone.currentSystemDefault())
+    fun today(): LocalDate = Clock.System.todayIn(TimeZone.currentSystemDefault())
 }
 
 @Qualifier
