@@ -50,9 +50,9 @@ internal class EventsRoute(firebaseApp: FirebaseApp, @Today private val today: L
         collection: CollectionReference,
         direction: Query.Direction,
     ): List<DomainWrapper<DomainEvent>> {
-        val query = collection.limit(call.request.queryParameters["limit"]?.toIntOrNull() ?: EventsRouteDefaults.LIMIT)
+        val query = collection.orderBy(EventsRouteDefaults.ORDER_BY, direction)
             .startAt(call.request.queryParameters["startAt"] ?: "$today")
-            .orderBy(EventsRouteDefaults.ORDER_BY, direction)
+            .limit(call.request.queryParameters["limit"]?.toIntOrNull() ?: EventsRouteDefaults.LIMIT)
             .getAndAwait()
 
         return query.map { document ->
