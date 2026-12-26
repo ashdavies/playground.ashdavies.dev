@@ -45,6 +45,31 @@ paths:
               $ref: "#/definitions/Event"
       security:
         - ApiKeyAuth: []
+  /events/past:
+    get:
+      tags: [ "events" ]
+      summary: "Return past events by descending start date"
+      operationId: "getPastEvents"
+      parameters:
+        - name: "startAt"
+          in: "query"
+          type: "string"
+          format: "date"
+          description: "The start date to start this query at."
+        - name: "limit"
+          in: "query"
+          type: "integer"
+          format: "int32"
+          description: "The maximum number of items to return."
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/Event"
+      security:
+        - ApiKeyAuth: []
   /hello:
     get:
       tags: [ "hello" ]

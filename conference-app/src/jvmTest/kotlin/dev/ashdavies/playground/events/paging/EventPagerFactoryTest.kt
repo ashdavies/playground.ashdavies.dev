@@ -65,6 +65,7 @@ internal class EventPagerFactoryTest {
         val eventPager = EventPagerFactory(
             databaseFactory = suspendLazyOf(playgroundDatabase),
             eventsCallable = { Result.success(upcomingApiEventList) },
+            clock = Clock.System,
             coroutineContext = coroutineContext,
         ).create(PagerConfig(null, pageSize))
 

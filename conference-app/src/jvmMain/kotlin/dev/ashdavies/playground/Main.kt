@@ -1,5 +1,6 @@
 package dev.ashdavies.playground
 
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import dev.ashdavies.content.PlatformContext
@@ -12,6 +13,10 @@ public fun main() {
             title = "Conference App",
         ) {
             val graph = rememberConferenceGraph(createGraphFactory<JvmConferenceGraph.Factory>(), PlatformContext)
+
+            LaunchedEffect(Unit) {
+                graph.eventsSync()
+            }
 
             ConferenceApp(
                 graph = graph,

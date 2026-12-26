@@ -7,6 +7,11 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
 @ExperimentalMetroCoroutinesApi
+public suspend inline fun <T, R> SuspendLazy<T>.await(
+    crossinline transform: suspend (T) -> R,
+): R = transform(await())
+
+@ExperimentalMetroCoroutinesApi
 public inline fun <T, R> SuspendLazy<T>.map(
     crossinline transform: suspend (T) -> R,
 ): SuspendLazy<R> = suspendLazy { transform(await()) }

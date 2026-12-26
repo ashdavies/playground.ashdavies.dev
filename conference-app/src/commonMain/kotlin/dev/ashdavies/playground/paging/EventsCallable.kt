@@ -15,29 +15,36 @@ import kotlinx.serialization.Serializable
 
 private const val NETWORK_PAGE_SIZE = 100
 
-internal typealias UpcomingEventsCallable = UnaryCallable<UpcomingEventsRequest, Result<UpcomingEventsResponse>>
-internal typealias UpcomingEventsResponse = List<DomainWrapper<DomainEvent>>
+internal typealias EventsCallable = UnaryCallable<EventsRequest, Result<EventsResponse>>
+internal typealias EventsResponse = List<DomainWrapper<DomainEvent>>
 
 @Inject
 @ContributesBinding(AppScope::class)
-internal class AuthenticatedUpcomingEventsCallable(
+internal class AuthenticatedEventsCallable(
     @AuthenticatedHttpClient private val httpClient: HttpClient,
-) : UpcomingEventsCallable {
+) : EventsCallable {
 
-    override suspend fun invoke(request: UpcomingEventsRequest) = runCatching<UpcomingEventsResponse> {
+    override suspend fun invoke(request: EventsRequest) = runCatching<EventsResponse> {
         val queryAsString = buildList {
             if (request.startAt != null) add("startAt=${request.startAt}")
             add("limit=${request.limit}")
         }.joinToString("&")
 
         httpClient
-            .get("events/upcoming?$queryAsString")
+            .get("events/${request.type.path}?$queryAsString")
             .body()
     }
 }
 
 @Serializable
-internal data class UpcomingEventsRequest(
+internal data class EventsRequest(
     val startAt: LocalDate? = null,
+    val type: Type = Type.Upcoming,
     val limit: Int = NETWORK_PAGE_SIZE,
-)
+) {
+
+    enum class Type(val path: String) {
+        Upcoming("upcoming"),
+        Past("past"),
+    }
+}

@@ -11,7 +11,7 @@ import dev.ashdavies.playground.event.EventQueries
 @ExperimentalPagingApi
 internal class EventsRemoteMediator<T : Any>(
     private val eventQueries: EventQueries,
-    private val eventsCallable: UpcomingEventsCallable,
+    private val eventsCallable: EventsCallable,
     private val onInvalidate: () -> Unit,
 ) : RemoteMediator<T, Event>() {
 
@@ -23,7 +23,7 @@ internal class EventsRemoteMediator<T : Any>(
             LoadType.REFRESH -> null
         }
 
-        return eventsCallable(UpcomingEventsRequest(loadKey?.dateStart))
+        return eventsCallable(EventsRequest(loadKey?.dateStart))
             .mapCatching { list ->
                 eventQueries.transaction { list.forEach { eventQueries.upsert(it.toDatabaseEvent()) } }
                 onInvalidate()

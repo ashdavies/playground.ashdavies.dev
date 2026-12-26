@@ -15,8 +15,13 @@ CREATE TABLE event(
 countAll:
     SELECT COUNT(*) FROM event;
 
-getAllAscending:
+countUpcoming:
+    SELECT COUNT(*) FROM event
+    WHERE dateStart >= :today;
+
+getUpcomingAscending:
     SELECT * FROM event
+    WHERE dateStart >= :today
     ORDER BY dateStart ASC, uuid ASC
     LIMIT :limit OFFSET :offset;
 
