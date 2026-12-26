@@ -22,6 +22,6 @@ internal object LocalDateBindings {
 @Qualifier
 @Target(
     AnnotationTarget.FUNCTION,
-    AnnotationTarget.TYPE,
+    AnnotationTarget.VALUE_PARAMETER,
 )
 internal annotation class Today

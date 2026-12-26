@@ -30,7 +30,7 @@ private object EventsRouteDefaults {
 
 @Inject
 @ContributesIntoSet(AppScope::class)
-internal class EventsRoute(firebaseApp: FirebaseApp, private val today: @Today LocalDate) : CloudRunRoute {
+internal class EventsRoute(firebaseApp: FirebaseApp, @Today private val today: LocalDate) : CloudRunRoute {
 
     private val firestore = FirestoreClient.getFirestore(firebaseApp)
     private val collection = firestore.collection(EventsRouteDefaults.COLLECTION)
