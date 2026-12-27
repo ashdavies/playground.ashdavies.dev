@@ -1,3 +1,4 @@
+import dev.zacsweers.metro.gradle.ExperimentalMetroGradleApi
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 
 private object CloudRunConfig {
@@ -80,6 +81,9 @@ kotlin {
 configurations.configureEach {
     exclude("io.ktor", "ktor-client-apache5")
 }
+
+@OptIn(ExperimentalMetroGradleApi::class)
+metro.enableSuspendProviders = true
 
 tasks.register<BuildImageTask>("deploy") {
     val jvmJar = tasks.getByName<Jar>("jvmJar")
