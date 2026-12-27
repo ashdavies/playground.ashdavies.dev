@@ -57,6 +57,7 @@ kotlin {
             implementation(libs.ktor.server.host.common)
             implementation(libs.ktor.server.netty)
             implementation(libs.squareup.okio)
+            implementation(libs.yubico.webauthn.server)
         }
 
         jvmMain.dependencies {
