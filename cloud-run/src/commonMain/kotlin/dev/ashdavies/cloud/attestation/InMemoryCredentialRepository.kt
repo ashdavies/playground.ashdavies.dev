@@ -1,4 +1,4 @@
-package dev.ashdavies.cloud.passkey
+package dev.ashdavies.cloud.attestation
 
 import com.yubico.webauthn.CredentialRepository
 import com.yubico.webauthn.RegisteredCredential

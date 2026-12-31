@@ -1,4 +1,4 @@
-package dev.ashdavies.cloud.passkey
+package dev.ashdavies.cloud.attestation
 
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
@@ -38,9 +38,11 @@ internal interface PasskeyModule {
         .origins(
             assetLinks
                 .flatMap { it.target.sha256CertFingerprints }
-                .mapTo(mutableSetOf()) { it.toApkKeyHash() },
+                .mapTo(mutableSetOf()) { it.toApkKeyHash() }
+                .also { println("=== PasskeyModule.relyingParty.origins = $it") },
         )
         .build()
+        .also { println("=== PasskeyModule.relyingParty = $it") }
 }
 
 private fun String.toApkKeyHash(): String = "android:apk-key-hash:" +
