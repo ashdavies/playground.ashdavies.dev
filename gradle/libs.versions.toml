@@ -130,6 +130,8 @@ sqldelight-web-driver = { module = "app.cash.sqldelight:web-worker-driver", vers
 
 squareup-okio = "com.squareup.okio:okio:3.19.0"
 
+yubico-webauthn-server = "com.yubico:webauthn-server-core:2.10.1"
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "google-android" }
 android-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "google-android" }

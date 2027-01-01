@@ -41,11 +41,14 @@ internal fun AuthenticationConfig.appCheck(projectNumber: String) {
         challenge { defaultScheme, realm ->
             call.response.header(
                 name = HttpHeaders.WWWAuthenticate,
-                value = """
-                    error_description="Missing or invalid '${HttpHeaders.XFirebaseAppCheck}' header",
-                    $defaultScheme realm="$realm",
-                    error="unauthorized",
-                """.trimIndent(),
+                value = HttpAuthHeader.Parameterized(
+                    authScheme = defaultScheme,
+                    parameters = mapOf(
+                        "error_description" to "Missing or invalid '${HttpHeaders.XFirebaseAppCheck}' header",
+                        "error" to "unauthorized",
+                        "realm" to realm,
+                    ),
+                ).render(),
             )
 
             call.respond(

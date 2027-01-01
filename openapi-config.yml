@@ -78,6 +78,38 @@ paths:
       responses:
         "200":
           description: "OK"
+  /attestation/options:
+    post:
+      tags: [ "passkeys" ]
+      summary: "Create passkey registration options"
+      operationId: "attestationOptions"
+      responses:
+        "200":
+          description: "OK"
+  /attestation/result:
+    post:
+      tags: [ "passkeys" ]
+      summary: "Verify passkey registration"
+      operationId: "attestationResult"
+      responses:
+        "200":
+          description: "OK"
+  /assertion/options:
+    post:
+      tags: [ "passkeys" ]
+      summary: "Create passkey assertion options"
+      operationId: "assertionOptions"
+      responses:
+        "200":
+          description: "OK"
+  /assertion/result:
+    post:
+      tags: [ "passkeys" ]
+      summary: "Verify passkey assertion"
+      operationId: "assertionResult"
+      responses:
+        "200":
+          description: "OK"
 definitions:
   Event:
     type: "object"
