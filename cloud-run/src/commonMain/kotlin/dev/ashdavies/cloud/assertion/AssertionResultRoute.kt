@@ -1,42 +1,60 @@
 package dev.ashdavies.cloud.assertion
 
-import com.yubico.webauthn.AssertionRequest
+import com.google.firebase.auth.FirebaseAuth
+import com.yubico.webauthn.FinishAssertionOptions
 import com.yubico.webauthn.RelyingParty
-import com.yubico.webauthn.StartAssertionOptions
+import com.yubico.webauthn.data.PublicKeyCredential
 import dev.ashdavies.cloud.CloudRunRoute
 import dev.ashdavies.cloud.appcheck.appCheckAuthentication
+import dev.ashdavies.cloud.attestation.InMemoryCredentialRepository
+import dev.ashdavies.cloud.google.await
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoSet
 import dev.zacsweers.metro.Inject
-import io.ktor.server.request.receive
+import io.ktor.http.HttpStatusCode
+import io.ktor.server.request.receiveText
 import io.ktor.server.response.respond
 import io.ktor.server.routing.Routing
 import io.ktor.server.routing.post
-import kotlinx.serialization.Serializable
-import java.util.concurrent.ConcurrentHashMap
-import com.yubico.webauthn.data.ByteArray as YubicoByteArray
-
-@Serializable
-private data class AssertionResultRequest(val username: String)
+import kotlin.uuid.Uuid
 
 @Inject
 @ContributesIntoSet(AppScope::class)
-internal class AssertionResultRoute(private val relyingParty: suspend () -> RelyingParty) : CloudRunRoute {
-
-    private val assertions = ConcurrentHashMap<YubicoByteArray, AssertionRequest>()
+internal class AssertionResultRoute(
+    private val assertions: PendingAssertions,
+    private val credentials: InMemoryCredentialRepository,
+    private val firebaseAuth: FirebaseAuth,
+    private val relyingParty: suspend () -> RelyingParty,
+) : CloudRunRoute {
 
     override fun Routing.invoke() = appCheckAuthentication {
-        post("/assertion/options") {
-            val request = call.receive<AssertionResultRequest>()
-            val options = relyingParty().startAssertion(
-                StartAssertionOptions.builder()
-                    .username(request.username)
+        post("/assertion/result") {
+            val credential = PublicKeyCredential.parseAssertionResponseJson(call.receiveText())
+            val request = assertions.remove(credential.response.clientData.challenge) ?: return@post call.respond(
+                message = mapOf("errorMessage" to "Challenge not found"),
+                status = HttpStatusCode.NotFound,
+            )
+
+            val result = relyingParty().finishAssertion(
+                FinishAssertionOptions.builder()
+                    .request(request)
+                    .response(credential)
                     .build(),
             )
 
-            assertions[options.publicKeyCredentialRequestOptions.challenge] = options
+            if (!result.isSuccess) {
+                return@post call.respond(HttpStatusCode.Unauthorized, mapOf("errorMessage" to "Assertion failed"))
+            }
 
-            call.respond(options.toCredentialsGetJson())
+            credentials[result.username] = result.credential.toBuilder()
+                .signatureCount(result.signatureCount)
+                .build()
+
+            val token = firebaseAuth
+                .createCustomTokenAsync("${Uuid.fromByteArray(result.credential.userHandle.bytes)}")
+                .await()
+
+            call.respond(mapOf("token" to token))
         }
     }
 }

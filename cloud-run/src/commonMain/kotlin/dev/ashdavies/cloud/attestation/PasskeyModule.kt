@@ -3,6 +3,7 @@ package dev.ashdavies.cloud.attestation
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.yubico.webauthn.RelyingParty
+import com.yubico.webauthn.data.PublicKeyCredentialParameters
 import com.yubico.webauthn.data.RelyingPartyIdentity
 import dev.ashdavies.cloud.assetlinks.DigitalAssetLink
 import dev.zacsweers.metro.AppScope
@@ -11,7 +12,7 @@ import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import kotlin.io.encoding.Base64
 
-private object PasskeyModuleDefaults {
+private object PasskeyModuleConfig {
     const val RP_ID = "api.ashdavies.dev"
     const val RP_NAME = "Playground"
 }
@@ -28,24 +29,24 @@ internal interface PasskeyModule {
         credentials: InMemoryCredentialRepository,
         assetLinks: List<DigitalAssetLink>,
     ): RelyingParty = RelyingParty.builder()
-        .identity(
-            RelyingPartyIdentity.builder()
-                .id(PasskeyModuleDefaults.RP_ID)
-                .name(PasskeyModuleDefaults.RP_NAME)
-                .build(),
-        )
+        .identity(relyingPartyIdentity())
         .credentialRepository(credentials)
-        .origins(
-            assetLinks
-                .flatMap { it.target.sha256CertFingerprints }
-                .mapTo(mutableSetOf()) { it.toApkKeyHash() }
-                .also { println("=== PasskeyModule.relyingParty.origins = $it") },
-        )
+        .preferredPubkeyParams(listOf(PublicKeyCredentialParameters.ES256, PublicKeyCredentialParameters.RS256))
+        .origins(relyingPartyOrigin(assetLinks))
         .build()
-        .also { println("=== PasskeyModule.relyingParty = $it") }
+
+    private fun relyingPartyIdentity() = RelyingPartyIdentity.builder()
+        .id(PasskeyModuleConfig.RP_ID)
+        .name(PasskeyModuleConfig.RP_NAME)
+        .build()
+
+    private fun relyingPartyOrigin(assetLinks: List<DigitalAssetLink>) = assetLinks.flatMap { link ->
+        link.target.sha256CertFingerprints.map {
+            "android:apk-key-hash:" + it.urlSafeByteArray()
+        } + "https://${PasskeyModuleConfig.RP_ID}"
+    }.toSet()
 }
 
-private fun String.toApkKeyHash(): String = "android:apk-key-hash:" +
-    Base64.UrlSafe.withPadding(Base64.PaddingOption.ABSENT).encode(
-        replace(":", "").hexToByteArray(),
-    )
+private fun String.urlSafeByteArray() = Base64.UrlSafe
+    .withPadding(Base64.PaddingOption.ABSENT)
+    .encode(replace(":", "").hexToByteArray())

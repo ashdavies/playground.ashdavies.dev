@@ -5,7 +5,7 @@ import com.yubico.webauthn.FinishRegistrationOptions
 import com.yubico.webauthn.RegisteredCredential
 import com.yubico.webauthn.RelyingParty
 import com.yubico.webauthn.data.PublicKeyCredential
-import com.yubico.webauthn.data.PublicKeyCredentialCreationOptions
+import com.yubico.webauthn.exception.RegistrationFailedException
 import dev.ashdavies.cloud.CloudRunRoute
 import dev.ashdavies.cloud.appcheck.appCheckAuthentication
 import dev.ashdavies.cloud.google.await
@@ -17,19 +17,16 @@ import io.ktor.server.request.receiveText
 import io.ktor.server.response.respond
 import io.ktor.server.routing.Routing
 import io.ktor.server.routing.post
-import java.util.concurrent.ConcurrentHashMap
 import kotlin.uuid.Uuid
-import com.yubico.webauthn.data.ByteArray as YubicoByteArray
 
 @Inject
 @ContributesIntoSet(AppScope::class)
 internal class AttestationResultRoute(
     private val credentials: InMemoryCredentialRepository,
     private val firebaseAuth: FirebaseAuth,
+    private val registrations: PendingRegistrations,
     private val relyingParty: suspend () -> RelyingParty,
 ) : CloudRunRoute {
-
-    private val registrations = ConcurrentHashMap<YubicoByteArray, PublicKeyCredentialCreationOptions>()
 
     override fun Routing.invoke() = appCheckAuthentication {
         post("/attestation/result") {
@@ -39,12 +36,16 @@ internal class AttestationResultRoute(
                 status = HttpStatusCode.NotFound,
             )
 
-            val result = relyingParty().finishRegistration(
-                FinishRegistrationOptions.builder()
-                    .request(request)
-                    .response(credential)
-                    .build(),
-            )
+            val result = try {
+                relyingParty().finishRegistration(
+                    FinishRegistrationOptions.builder()
+                        .request(request)
+                        .response(credential)
+                        .build(),
+                )
+            } catch (_: RegistrationFailedException) {
+                return@post call.respond(HttpStatusCode.BadRequest, mapOf("errorMessage" to "Registration failed"))
+            }
 
             credentials[request.user.name] = RegisteredCredential.builder()
                 .credentialId(result.keyId.id)
